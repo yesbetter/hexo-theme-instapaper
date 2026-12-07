@@ -1,12 +1,17 @@
 section.post-page
-  .title-bar
-    h1 #{ page.title }
-    .post-info
-      span #{ time(page.date, 'YYYY-MM-DD HH:mm:ss') }
-      if page.tags && page.tags.length
-        span.tags
-          each tag in page.tags.data
-            a(href=url_for(tag.path)) ##{ tag.name }
+  if page.type !== 'about'
+    .title-bar
+      h1 #{ page.title }
+      .post-info
+        span #{ time(page.date, 'YYYY-MM-DD HH:mm:ss') }
+        if page.categories
+          span.categories
+            each category in page.categories.data
+              a(href=url_for(category.path)) #{ category.name }
+        if page.tags && page.tags.length
+          span.tags
+            each tag in page.tags.data
+              a(href=url_for(tag.path)) ##{ tag.name }
   if page.featured_image
     .feature-img
       //- 头图通常就是 LCP 元素，提高下载优先级；开启 image_size 时带上真实宽高
@@ -52,9 +57,9 @@ section.post-page
     include ./partial/copyright.pug
   .post-pager
     .prev
-      if page.prev
-        a(href=url_for(page.prev.path), title=page.prev.title) 上一篇 #{ page.prev.title }
-    .next
       if page.next
-        a(href=url_for(page.next.path), title=page.next.title) 下一篇 #{ page.next.title }
+        a(href=url_for(page.next.path), title=page.next.title) 上一篇 #{ page.next.title }
+    .next
+      if page.prev
+        a(href=url_for(page.prev.path), title=page.prev.title) 下一篇 #{ page.prev.title }
   include ./partial/comment.pug

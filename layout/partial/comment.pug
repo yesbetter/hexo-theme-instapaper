@@ -38,4 +38,20 @@ if giscus.enable && page.comments !== false
         container.getAttribute(isDark ? 'data-dark' : 'data-light'),
       );
       container.appendChild(script);
+
+      // 本地保留：访客切换深浅色时，同步通知 giscus iframe 换主题
+      // （上游 dark.js 切换时也会通知；这里作为兜底，监听 class 变化）
+      var observer = new MutationObserver(function () {
+        var dark = document.body.classList.contains('dark-mode')
+          || document.documentElement.classList.contains('dark-mode');
+        var iframe = document.querySelector('iframe.giscus-frame');
+        if (iframe) {
+          iframe.contentWindow.postMessage(
+            { giscus: { setConfig: { theme: container.getAttribute(dark ? 'data-dark' : 'data-light') } } },
+            'https://giscus.app'
+          );
+        }
+      });
+      observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+      observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     })();

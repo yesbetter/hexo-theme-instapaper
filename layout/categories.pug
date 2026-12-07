@@ -1,0 +1,10 @@
+section.categories-page.archive-page
+  each category in site.categories.data
+    h2
+      a(href=url_for(category.path)) #{ category.name }
+      span.count  (#{ category.posts.length })
+    each post in category.posts.sort('date', -1).data
+      .article-info
+        .date #{ time(post.date, 'YYYY-MM-DD') }
+        .title
+          a(href=url_for(post.path)) #{ post.title||'无标题' }
