@@ -1,10 +1,10 @@
 comment:
   giscus:
-    enable: false
-    repo: # owner/repo
-    repoId:
-    category:
-    categoryId:
+    enable: true
+    repo: yesbetter/yesbetter.github.io # owner/repo
+    repoId: R_kgDORAZwig
+    category: General
+    categoryId: DIC_kwDORAZwis4DM3uj
     mapping: og:title
     strict: false
     reactionsEnabled: true
@@ -23,7 +23,7 @@ darkMode: auto # 默认深浅色：auto 跟随系统，light / dark 固定；访
 thumbnail: # 列表页头图的缩略图地址，{url} 换成原图地址，{width} 换成需要的宽度（320 / 480 / 640）；留空直接用原图
   url: # 例如 Cloudflare Worker 缩图：'{url}?w={width}'，阿里云 OSS：'{url}?x-oss-process=image/resize,w_{width}/format,webp'
 image_size:
-  enable: false # 生成时读取图片宽高写进 <img>，避免加载时页面跳动；远程图片的结果缓存在博客根目录的 image-sizes.json
+  enable: true # 生成时读取图片宽高写进 <img>，避免加载时页面跳动；远程图片的结果缓存在博客根目录的 image-sizes.json
 toc:
   enable: true # 文章大纲，单篇文章可在 front-matter 写 toc: false 关闭
   min_depth: 2

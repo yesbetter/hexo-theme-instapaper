@@ -68,3 +68,10 @@
     }
   }
 }
+
+// 本地定制：手机端导航给主题切换按钮留位置（与 source/style/index.css 里追加的覆盖规则一致）
+@media screen and (max-width: 540px) {
+  .page-header nav { padding-right: 30px; }
+  .page-header .nav-item { margin: 17px 12px; }
+  .page-header .mode-switch { right: 4px; top: calc(50% + 3px); }
+}
