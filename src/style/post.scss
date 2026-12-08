@@ -21,9 +21,13 @@
     color: var(--post-info-color);
     display: flex;
     align-items: center;
+    // 本地定制：信息行可整块换行、不断字；日期与分类、标签之间留 12px 间隙
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    white-space: nowrap;
     .tags {
       display: inline-block;
-      margin-left: 6px;
+      margin-left: 0;
       a {
         margin: 0 3px;
         color: var(--post-info-color);
